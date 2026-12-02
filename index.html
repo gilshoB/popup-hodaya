@@ -52,6 +52,14 @@ section .row:last-child{border-bottom:0}
 .secimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:8px 0 6px;background:var(--soft);box-shadow:0 8px 18px rgba(35,55,198,.18)}
 .addon{display:none;padding:0 0 14px;border-bottom:1px solid var(--line);margin-top:-1px}
 .addon.show{display:block}
+.spack{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 4px;margin:0 0 10px}
+.spack.full{border-color:var(--jam)}
+.spack>p{margin:0 0 4px;font-size:14px;color:var(--mute)}
+.srow{display:flex;align-items:center;gap:10px;padding:6px 0}
+.srow .sn{flex:1;font-weight:600}
+.srow .sn small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.step.sm button{width:38px;height:38px;font-size:20px}
+.step.sm output{width:28px;font-size:16px}
 .addon p{margin:0 0 8px;font-size:14px;color:var(--mute)}
 .addon p b{color:var(--ink);font-weight:600}
 .kt{display:inline-block;vertical-align:middle;margin-inline-start:8px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#E3E8FF;color:var(--jam2)}
@@ -189,6 +197,59 @@ function start() {
       '<p><b>' + esc(A.options[0]) + ' · ' + money(p.price + A.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descYes) + '</p>' +
       '<p><b>' + esc(A.noneLabel) + ' · ' + money(p.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descNone) + '</p>';
   }
+  var PK = DATA.sufgPack || 4, SF = DATA.products.filter(function (p) { return p.sufg; });
+  function sufgRowHtml(fl) {
+    if (!fl.length) return '';
+    var lo = Math.min.apply(null, fl.map(function (p) { return p.price; })) * PK, hi = Math.max.apply(null, fl.map(function (p) { return p.price; })) * PK;
+    return '<div class="row" id="row-sufgpack"><div class="nm"><b>מארז ' + PK + ' סופגניות</b>' +
+      '<small>בוחרים טעמים לכל מארז, אפשר לשלב</small></div>' +
+      '<span class="price">' + (lo === hi ? money(lo) : 'מ־' + money(lo)) + '</span>' +
+      '<div class="step"><button type="button" data-spk="1" disabled aria-label="הוספת מארז סופגניות">+</button>' +
+      '<output id="q-sufgpack">0</output><button type="button" data-spk="-1" disabled aria-label="הורדת מארז סופגניות">−</button></div></div>' +
+      '<div class="addon" id="addon-sufgpack"><p><b>בוחרים ' + PK + ' סופגניות לכל מארז</b> · המחיר לפי הטעמים שבחרתם</p><div id="spacks"></div></div>';
+  }
+  state.spacks = [];
+  function sufgUsed(id) { return state.spacks.reduce(function (t, pk) { return t + (pk[id] || 0); }, 0); }
+  function sufgTotalUsed() { return SF.reduce(function (t, p) { return t + sufgUsed(p.id); }, 0); }
+  function sufgTotalCap() { var d = curDay(); if (!d) return 0; return (d.sufgLeft === null || d.sufgLeft === undefined) ? 999 : d.sufgLeft; }
+  function packSum(pk) { return SF.reduce(function (t, p) { return t + (pk[p.id] || 0); }, 0); }
+  function syncSufg() { SF.forEach(function (p) { state.items[p.id] = sufgUsed(p.id); }); }
+  function applySufg() {
+    if (!$('row-sufgpack')) return;
+    var day = curDay();
+    // אם ביום שנבחר נשאר פחות – מורידים מהמארזים האחרונים
+    SF.forEach(function (p) {
+      var over = sufgUsed(p.id) - limitFor(p.id);
+      for (var k = state.spacks.length - 1; k >= 0 && over > 0; k--) {
+        var c = state.spacks[k][p.id] || 0, d = Math.min(c, over);
+        if (d) { state.spacks[k][p.id] = c - d; over -= d; if (day) clamped = true; }
+      }
+    });
+    var over = sufgTotalUsed() - sufgTotalCap();
+    for (var k2 = state.spacks.length - 1; k2 >= 0 && over > 0; k2--) {
+      SF.forEach(function (p) { var c = state.spacks[k2][p.id] || 0, d = Math.min(c, over); if (d > 0) { state.spacks[k2][p.id] = c - d; over -= d; if (day) clamped = true; } });
+    }
+    syncSufg();
+    var n = state.spacks.length, free = Math.min(sufgTotalCap() - sufgTotalUsed(), SF.reduce(function (t, p) { return t + Math.max(0, limitFor(p.id) - sufgUsed(p.id)); }, 0));
+    var allFull = state.spacks.every(function (pk) { return packSum(pk) === PK; });
+    $('q-sufgpack').textContent = n;
+    $('row-sufgpack').classList.toggle('on', n > 0);
+    $('row-sufgpack').classList.toggle('out', !!day && !n && free < PK);
+    $('row-sufgpack').querySelector('[data-spk="1"]').disabled = !day || free < PK || !allFull;
+    $('row-sufgpack').querySelector('[data-spk="-1"]').disabled = n === 0;
+    $('addon-sufgpack').classList.toggle('show', n > 0);
+    $('spacks').innerHTML = state.spacks.map(function (pk, k) {
+      var sum = packSum(pk);
+      return '<div class="spack' + (sum === PK ? ' full' : '') + '" id="spack-' + k + '"><p>' + (n > 1 ? 'מארז ' + (k + 1) + ' · ' : '') +
+        (sum === PK ? '<b style="color:var(--jam)">המארז מלא ✓</b>' : '<b style="color:var(--hot)">נבחרו ' + sum + ' מתוך ' + PK + '</b>') + '</p>' +
+        SF.map(function (p) {
+          var c = pk[p.id] || 0, left = Math.min(limitFor(p.id) - sufgUsed(p.id), sufgTotalCap() - sufgTotalUsed());
+          return '<div class="srow"><span class="sn">' + esc(p.name) + (left <= 0 && !c ? '<small>אזל ליום הזה</small>' : '') + '</span><span class="price">' + money(p.price) + '</span>' +
+            '<div class="step sm"><button type="button" data-sp="' + k + '" data-f="' + p.id + '" data-d="1"' + (sum >= PK || left <= 0 ? ' disabled' : '') + ' aria-label="הוספת ' + esc(p.name) + '">+</button>' +
+            '<output>' + c + '</output><button type="button" data-sp="' + k + '" data-f="' + p.id + '" data-d="-1"' + (c ? '' : ' disabled') + ' aria-label="הורדת ' + esc(p.name) + '">−</button></div></div>';
+        }).join('') + '</div>';
+    }).join('');
+  }
   var byId = {}, placed = {};
   DATA.products.forEach(function (p) { byId[p.id] = p; });
   var secs = (DATA.sections || []).map(function (s) {
@@ -201,12 +262,27 @@ function start() {
     var hasSufg = s.items.some(function (p) { return p.sufg; });
     return '<section><h2>' + esc(s.title) + (s.tag ? ' <span class="kt' + (s.tag === 'פרווה' ? ' pv' : '') + '">' + esc(s.tag) + '</span>' : '') + '</h2>' +
       (/^\/img\/[a-z]+\.jpg$/.test(s.img) ? '<img class="secimg" src="' + s.img + '" alt="">' : '') +
-      (hasSufg ? '<p class="hint" id="minHint"></p>' : '') +
-      s.items.map(function (p) { return rowHtml(p, s.items.length === 1); }).join('') + '</section>';
+      (hasSufg ? '<p class="hint" id="minHint"></p>' + sufgRowHtml(s.items.filter(function (p) { return p.sufg; })) : '') +
+      s.items.filter(function (p) { return !p.sufg; }).map(function (p) { return rowHtml(p, s.items.length === 1); }).join('') + '</section>';
   }).join('');
 
   state.addons = {};
   document.addEventListener('click', function (e) {
+    var sp = e.target.closest('[data-spk]');
+    if (sp) {
+      if (sp.getAttribute('data-spk') === '1') state.spacks.push({}); else state.spacks.pop();
+      applySufg(); refresh(); return;
+    }
+    var sf = e.target.closest('[data-sp]');
+    if (sf) {
+      var pk = state.spacks[Number(sf.getAttribute('data-sp'))], f = sf.getAttribute('data-f'), d = Number(sf.getAttribute('data-d'));
+      if (pk) {
+        var c = pk[f] || 0;
+        if (d > 0 && packSum(pk) < PK && sufgUsed(f) < limitFor(f) && sufgTotalUsed() < sufgTotalCap()) pk[f] = c + 1;
+        if (d < 0 && c > 0) pk[f] = c - 1;
+      }
+      applySufg(); refresh(); return;
+    }
     var a = e.target.closest('[data-addon]');
     if (a) {
       var pid = a.getAttribute('data-addon'), k = Number(a.getAttribute('data-pack')), opt = a.getAttribute('data-opt');
@@ -244,7 +320,9 @@ function start() {
   function applyStock() {
     var day = curDay();
     clamped = false;
+    applySufg();
     DATA.products.forEach(function (p) {
+      if (p.sufg) return;
       var lim = limitFor(p.id), q = state.items[p.id] || 0;
       if (q > lim) { q = lim; state.items[p.id] = q; if (day) clamped = true; }
       var l = day && day.left ? day.left[p.id] : null;
@@ -258,8 +336,7 @@ function start() {
       var ad = $('addon-' + p.id);
       if (ad) { ad.classList.toggle('show', q > 0); renderPacks(p, q); }
     });
-    var base = DATA.min > 0 ? 'מחיר ליחידה · אפשר לשלב טעמים · מינימום ' + DATA.min + ' סופגניות' : 'מחיר ליחידה · אפשר לשלב טעמים';
-    if ($('minHint')) $('minHint').textContent = day ? base : 'קודם בוחרים יום איסוף, ואז אפשר להוסיף';
+    if ($('minHint')) { $('minHint').textContent = day ? '' : 'קודם בוחרים יום איסוף, ואז אפשר להוסיף'; $('minHint').style.display = day ? 'none' : ''; }
     if (clamped) $('err').textContent = 'חלק מהכמויות עודכנו לפי מה שנשאר ליום הזה';
   }
   function renderPacks(p, q, force) {
@@ -328,9 +405,13 @@ function start() {
   }
   function problem() {
     var t = totals();
+    missPid = '';
     if (!state.date) return 'בחרו יום איסוף';
+    for (var j = 0; j < state.spacks.length; j++) {
+      var ps = packSum(state.spacks[j]);
+      if (ps !== PK) { missPid = 'sufgpack'; return 'השלימו ' + PK + ' סופגניות ' + (state.spacks.length > 1 ? 'במארז ' + (j + 1) : 'במארז') + ' (נבחרו ' + ps + ')'; }
+    }
     if (!t.count) return 'בחרו מה להזמין';
-    if (t.sufg && t.sufg < DATA.min) return 'מינימום ' + DATA.min + ' סופגניות (נבחרו ' + t.sufg + ')';
     
     if (!state.slot) return 'בחרו שעת איסוף';
     var miss = ''; missPid = '';
@@ -355,11 +436,11 @@ function start() {
     var p = problem();
     $('err').textContent = p;
     if (p) {
-      var target = missPid ? $('addon-' + missPid) : /שעת איסוף/.test(p) ? $('slots') : /יום איסוף/.test(p) ? $('days') : $('err');
+      var target = missPid === 'sufgpack' ? (document.querySelector('.spack:not(.full)') || $('addon-sufgpack')) : missPid ? $('addon-' + missPid) : /שעת איסוף/.test(p) ? $('slots') : /יום איסוף/.test(p) ? $('days') : $('err');
       (target || $('err')).scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
-    var order = { items: state.items, addons: state.addons, date: state.date, slot: state.slot, name: $('fName').value.trim(), phone: $('fPhone').value, notes: $('fNotes').value.trim() };
+    var order = { items: state.items, sufgPacks: state.spacks, addons: state.addons, date: state.date, slot: state.slot, name: $('fName').value.trim(), phone: $('fPhone').value, notes: $('fNotes').value.trim() };
     $('send').disabled = true; $('send').textContent = 'שולח…';
     var fail = function (e) {
       $('send').disabled = false; $('send').textContent = 'שליחת הזמנה';
