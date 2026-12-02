@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פופ אפ חנוכה</title>
+<meta property="og:title" content="פופ אפ חנוכה · מושב הודיה">
+<meta property="og:description" content="מכירה חד פעמית לשבוע של חנוכה – מזמינים מראש ובוחרים שעת איסוף">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: שכונתי, חגיגי, שמח – כמו הבאנר של פופ אפ חנוכה
+   IDEA: הבאנר עצמו – לילה כחול עם חנוכייה ושלט ניאון, ומתחתיו ורוד של סוכריות
+   PICTURE: חנוכייה דולקת וכותרת ניאון בראש הדף, תמונות המוצרים בכרטיסים לבנים
+   COLOUR and TYPE: כחול #2337C6, ורוד #FFB6D0, צהוב #FFD23F, לבן; Yellowtail + Fredoka
+   LAYOUT: עמודה אחת, כרטיסים לבנים על רקע ורוד, פס סיכום דביק בתחתית */
+:root{color-scheme:light;--jam:#2337C6;--jam2:#1E2A8F;--gold:#FFD23F;--ink:#1E2A8F;--mute:#4B55A0;--line:#E2E5F8;--bg:#FFB6D0;--soft:#F1F3FF;--hot:#C2185B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Fredoka,Rubik,Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+.top{background:var(--jam);color:#fff;text-align:center;padding:26px 16px 10px;position:relative}
+.hk{display:inline-flex;align-items:flex-end;gap:9px;padding:0 12px;border-bottom:4px solid var(--gold);border-radius:3px}
+.cd{display:flex;flex-direction:column;align-items:center}
+.cd svg{width:14px;height:20px;fill:#FFE27A;filter:drop-shadow(0 0 5px #FFB020)}
+.cd i{display:block;width:7px;height:26px;border-radius:3px;background:#fff}
+.cd.p i{background:var(--bg)}
+.cd.s svg{width:17px;height:24px}
+.cd.s i{width:9px;height:42px;background:var(--gold)}
+.neon{font:400 clamp(40px,11.5vw,96px)/1.1 Yellowtail,cursive;white-space:nowrap;color:#FFF6C9;text-shadow:0 0 8px #FFD23F,0 0 22px #FF9F1C,0 0 44px rgba(255,110,90,.6);margin-top:4px}
+.sub{margin:0;font-weight:600;font-size:clamp(20px,5.4vw,32px);line-height:1.2;letter-spacing:1px;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sticker{position:absolute;top:12px;left:8px;width:80px;height:80px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);font-weight:600;font-size:13px;line-height:1.15;box-shadow:0 6px 14px rgba(30,42,143,.35)}
+.spr{position:absolute;width:20px;height:7px;border-radius:4px}
+.scallop{height:22px;background-image:radial-gradient(circle at 22px 0,#2337C6 22px,transparent 22.5px);background-size:44px 22px;background-repeat:repeat-x}
+.chips{max-width:640px;margin:8px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 4px 10px rgba(35,55,198,.12)}
+main{max-width:640px;margin:0 auto;padding:6px 14px 24px}
+main section{background:#fff;border-radius:24px;padding:16px 16px 10px;margin:14px 0;box-shadow:0 12px 26px rgba(35,55,198,.14)}
+h2{font:600 24px/1.2 Fredoka,Rubik,sans-serif;margin:0 0 4px;color:var(--jam)}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+section .row:last-child{border-bottom:0}
+.row .nm{flex:1}
+.row .nm b{display:block;font-weight:600;font-size:17px}
+.row .nm small{color:var(--mute);font-size:14px}
+.price{font-weight:600;white-space:nowrap;color:var(--jam)}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.step button{width:44px;height:44px;border:0;background:var(--soft);font-size:22px;line-height:1;cursor:pointer;color:var(--jam)}
+.step button:disabled{color:#B8BEE3;cursor:default}
+.step output{width:34px;text-align:center;font-weight:600;font-size:17px}
+.row.on .step{border-color:var(--jam)}
+.secimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:8px 0 6px;background:var(--soft);box-shadow:0 8px 18px rgba(35,55,198,.18)}
+.addon{display:none;padding:0 0 14px;border-bottom:1px solid var(--line);margin-top:-1px}
+.addon.show{display:block}
+.addon p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.addon p b{color:var(--ink);font-weight:600}
+.kt{display:inline-block;vertical-align:middle;margin-inline-start:8px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:#E3E8FF;color:var(--jam2)}
+.kt.pv{background:#FFF1B8;color:#5C4A00}
+.contact{text-align:center;font-weight:600;font-size:16px;margin:18px 0 0}
+.contact a{color:var(--jam2)}
+.left{display:inline-block;margin-inline-start:6px;font-size:13px;font-weight:600;color:var(--hot)}
+.row.out .nm b,.row.out .price{color:#9AA0C8}
+.pick button:disabled{opacity:.45;cursor:default}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;color:var(--mute);font-size:15px;margin:8px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.days{display:grid;gap:8px;margin-top:6px}
+.dayrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;font-size:17px;font-weight:600;color:var(--ink);text-align:start;transition:background .15s,border-color .15s}
+.dayrow .dot{width:22px;height:22px;border-radius:50%;border:2px solid #B8BEE3;flex:none;display:grid;place-items:center}
+.dayrow .dn{flex:1}
+.dayrow .dn small{font-size:13px;font-weight:500;opacity:.8}
+.dayrow .hr{font-weight:500;color:var(--mute);font-size:16px;white-space:nowrap}
+.dayrow:hover:not(:disabled){border-color:#9AA5EE}
+.dayrow[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:#fff;box-shadow:0 8px 18px rgba(35,55,198,.3)}
+.dayrow[aria-pressed=true] .hr{color:#FFE58A;font-weight:600}
+.dayrow[aria-pressed=true] .dot{border-color:#fff;background:#fff}
+.dayrow[aria-pressed=true] .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--jam)}
+.dayrow:disabled{opacity:.5;cursor:default}
+.pick button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap}
+.pick button[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:#fff}
+.pick button small{display:block;font-size:12px;opacity:.8}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input:focus,textarea:focus{border-color:var(--jam);outline:none}
+.err{color:var(--hot);font-weight:600;min-height:1.5em;margin:10px 0 0}
+.bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(35,55,198,.12);padding:12px max(5vw,18px) calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.sum{flex:1;line-height:1.2}
+.sum b{font-size:22px;white-space:nowrap}
+.sum small{display:block;color:var(--mute);font-size:13px}
+.go{min-height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--jam);color:#fff;font-weight:600;font-size:17px;cursor:pointer;white-space:nowrap}
+.go:disabled{background:#B9BFE6;cursor:default}
+.done{display:none}
+.card{background:#fff;border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 12px 26px rgba(35,55,198,.14)}
+.card h3{margin:0 0 6px;font:600 20px/1.2 Fredoka,Rubik,sans-serif;color:var(--jam)}
+.big{font:600 clamp(28px,7.5vw,38px)/1.15 Fredoka,Rubik,sans-serif;color:var(--jam2);margin:20px 0 6px}
+.pay{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pay .num{font-size:22px;font-weight:600;direction:ltr;white-space:nowrap}
+.ghost{min-height:44px;padding:0 18px;border:1.5px solid var(--jam);border-radius:999px;background:#fff;color:var(--jam);font-weight:600;cursor:pointer}
+a.go{display:inline-flex;align-items:center;text-decoration:none}
+.closed{text-align:center;padding:40px 0}
+@media(min-width:560px){.top{padding-top:80px}.hk{gap:14px}.sticker{width:120px;height:120px;top:16px;left:max(14px,calc(50% - 330px));font-size:19px}.chips{margin-top:12px}.chip{font-size:15px}}
+@media (prefers-reduced-motion:no-preference){.cd svg{animation:fl 1.6s ease-in-out infinite;transform-origin:50% 100%}.cd:nth-child(2n) svg{animation-delay:-.5s}.cd:nth-child(3n) svg{animation-delay:-1s}@keyframes fl{50%{transform:scaleY(.9) rotate(2deg);opacity:.85}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="spr" style="top:18px;right:12%;background:var(--bg);transform:rotate(30deg)"></span>
+  <span class="spr" style="top:62%;right:6%;background:var(--gold);transform:rotate(-40deg)"></span>
+  <span class="spr" style="top:70%;left:6%;background:#fff;transform:rotate(55deg)"></span>
+  <span class="spr" style="top:22px;left:38%;background:var(--gold);transform:rotate(-20deg)"></span>
+  <div class="hk" aria-hidden="true"><span class="cd p"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd p"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd s"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd p"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span><span class="cd p"><svg viewBox="0 0 24 34"><path d="M12 1C17 9 20 15 20 21a8 8 0 0 1-16 0C4 15 7 9 12 1Z"/></svg><i></i></span></div>
+  <div class="neon" lang="en" dir="ltr" aria-hidden="true">Hanukkah Pop-Up</div>
+  <h1 class="sr" id="brand"></h1>
+  <p class="sub" id="tagline"></p>
+  <div class="sticker" aria-hidden="true">מטוגן במקום<br>לפי הזמנה</div>
+</header>
+<div class="scallop" aria-hidden="true"></div>
+<div class="chips" id="chips"></div>
+
+<p class="hint" id="loading" style="text-align:center;margin:28px 0">טוען את התפריט…</p>
+<main id="order" style="display:none">
+  <section>
+    <h2>מתי לאסוף?</h2>
+    <p class="hint">בחרו יום, ואספו מתי שנוח בטווח השעות</p>
+    <div class="days" id="days" role="group" aria-label="יום איסוף"></div>
+    <p class="hint" id="slotsHint" style="margin-top:16px;display:none;font-weight:600;color:var(--ink)">באיזו שעה לאסוף?</p>
+    <div class="days" id="slots" role="group" aria-label="שעת איסוף"></div>
+  </section>
+  <div id="sections"></div>
+  <p class="hint" style="font-size:13px;margin-top:12px">התמונות להמחשה בלבד</p>
+  <section>
+    <h2>פרטים</h2>
+    <label for="fName">שם</label>
+    <input id="fName" autocomplete="name" maxlength="60">
+    <label for="fPhone">טלפון (לעדכונים על ההזמנה)</label>
+    <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right">
+    <label for="fNotes">הערות (לא חובה)</label>
+    <textarea id="fNotes" maxlength="300"></textarea>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+  <p class="contact" id="contact"></p>
+</main>
+
+<main class="done" id="done" aria-live="polite"></main>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="sum"><b id="total">₪0</b><small id="count">עדיין לא נבחר כלום</small></div>
+  <button class="go" id="send" disabled>שליחת הזמנה</button>
+</div></div>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbxvhiBvSmB6Xq1BK8MhvC4F32qZVEKLqRDnokMX-j7ApNa5owI7GKOtqxn0ZrcZONOzgQ/exec";
+var DATA;
+function start() {
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("order").style.display = "";
+  (DATA.sections || []).forEach(function (s) { s.img = s.key ? "/img/" + s.key + ".jpg" : ""; });
+  var state = { items: {}, date: null, slot: null }, missPid = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return '₪' + n; };
+
+  $('brand').textContent = DATA.brand;
+  $('tagline').textContent = DATA.tagline;
+  document.title = DATA.brand;
+  if (DATA.contact) {
+    var cd = String(DATA.contact).replace(/\D/g, '');
+    $('contact').innerHTML = 'לשאלות ולפרטים: <a href="https://wa.me/972' + cd.slice(1) + '" target="_blank" rel="noopener" dir="ltr">' + esc(DATA.contact) + '</a>';
+  }
+  $('chips').innerHTML = ['בהזמנה מראש בלבד', 'הזמנה עד ' + DATA.deadlineHour + ':00 בערב שלפני', 'מטבח כשר', 'איסוף ממושב הודיה', 'תשלום מראש בביט']
+    .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
+
+  function rowHtml(p, single) {
+    var title = single ? p.unit : p.name;
+    var sub = (single ? '' : p.unit) + (p.deal ? ' · ' + (p.deal.qty === 2 ? 'זוג' : p.deal.qty) + ' ב־₪' + p.deal.price : '') + (p.note ? ' · ' + p.note : '');
+    sub = sub.replace(/^ · /, '');
+    return '<div class="row" id="row-' + p.id + '"><div class="nm"><b>' + esc(title) + '<span class="left" id="left-' + p.id + '"></span></b>' +
+      (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="price">' + (p.priceLabel ? esc(p.priceLabel) : money(p.price)) +
+      '</span><div class="step"><button type="button" data-id="' + p.id + '" data-d="1" disabled aria-label="הוספת ' + esc(p.name) + '">+</button>' +
+      '<output id="q-' + p.id + '">0</output><button type="button" data-id="' + p.id + '" data-d="-1" aria-label="הורדת ' + esc(p.name) + '" disabled>−</button></div></div>' +
+      (p.addon ? '<div class="addon" id="addon-' + p.id + '">' + addonHead(p) + '<div id="packs-' + p.id + '"></div></div>' : '');
+  }
+  function addonHead(p) {
+    var A = p.addon;
+    if (!A.single) return '<p><b>' + esc(A.label) + ' (+' + money(A.price) + ' למארז)</b> · לכל מארז בנפרד, אפשר לבחור כמה קרמים</p>';
+    return '<p><b>' + esc(A.head) + '</b> · ' + esc(A.hint) + '</p>' +
+      '<p><b>' + esc(A.options[0]) + ' · ' + money(p.price + A.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descYes) + '</p>' +
+      '<p><b>' + esc(A.noneLabel) + ' · ' + money(p.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descNone) + '</p>';
+  }
+  var byId = {}, placed = {};
+  DATA.products.forEach(function (p) { byId[p.id] = p; });
+  var secs = (DATA.sections || []).map(function (s) {
+    return { title: s.title, img: s.img, tag: s.tag, items: s.ids.map(function (id) { return byId[id]; }).filter(Boolean) };
+  });
+  secs.forEach(function (s) { s.items.forEach(function (p) { placed[p.id] = 1; }); });
+  var rest = DATA.products.filter(function (p) { return !placed[p.id]; });
+  if (rest.length) secs.push({ title: 'עוד מטוגנים', img: '', items: rest });
+  $('sections').innerHTML = secs.filter(function (s) { return s.items.length; }).map(function (s) {
+    var hasSufg = s.items.some(function (p) { return p.sufg; });
+    return '<section><h2>' + esc(s.title) + (s.tag ? ' <span class="kt' + (s.tag === 'פרווה' ? ' pv' : '') + '">' + esc(s.tag) + '</span>' : '') + '</h2>' +
+      (/^\/img\/[a-z]+\.jpg$/.test(s.img) ? '<img class="secimg" src="' + s.img + '" alt="">' : '') +
+      (hasSufg ? '<p class="hint" id="minHint"></p>' : '') +
+      s.items.map(function (p) { return rowHtml(p, s.items.length === 1); }).join('') + '</section>';
+  }).join('');
+
+  state.addons = {};
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-addon]');
+    if (a) {
+      var pid = a.getAttribute('data-addon'), k = Number(a.getAttribute('data-pack')), opt = a.getAttribute('data-opt');
+      var packs = state.addons[pid] || (state.addons[pid] = []);
+      if (a.hasAttribute('data-none')) packs[k] = [];
+      else if (byId[pid].addon.single) packs[k] = [opt];
+      else {
+        var list = Array.isArray(packs[k]) ? packs[k] : (packs[k] = []);
+        var i = list.indexOf(opt);
+        if (i >= 0) list.splice(i, 1); else list.push(opt);
+        if (!list.length) packs[k] = undefined;
+      }
+      renderPacks(byId[pid], state.items[pid] || 0, true);
+      refresh();
+      return;
+    }
+    var b = e.target.closest('.step button');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    var lim = limitFor(id);
+    var n = Math.max(0, Math.min(lim, (state.items[id] || 0) + Number(b.getAttribute('data-d'))));
+    state.items[id] = n;
+    applyStock();
+    refresh();
+  });
+
+  function curDay() { return DATA.days.filter(function (d) { return d.date === state.date; })[0]; }
+  function limitFor(id) {
+    var day = curDay();
+    if (!day) return 0;
+    var l = day.left ? day.left[id] : null;
+    return (l === null || l === undefined) ? 99 : Math.min(99, l);
+  }
+  var clamped = false;
+  function applyStock() {
+    var day = curDay();
+    clamped = false;
+    DATA.products.forEach(function (p) {
+      var lim = limitFor(p.id), q = state.items[p.id] || 0;
+      if (q > lim) { q = lim; state.items[p.id] = q; if (day) clamped = true; }
+      var l = day && day.left ? day.left[p.id] : null;
+      var row = $('row-' + p.id);
+      $('q-' + p.id).textContent = q;
+      row.classList.toggle('on', q > 0);
+      row.classList.toggle('out', !!day && l === 0);
+      $('left-' + p.id).textContent = !day ? '' : (l === 0 ? 'אזל ליום הזה' : (l !== null && l !== undefined && l <= 10 ? 'נשארו ' + l : ''));
+      row.querySelector('[data-d="1"]').disabled = !day || q >= lim;
+      row.querySelector('[data-d="-1"]').disabled = q === 0;
+      var ad = $('addon-' + p.id);
+      if (ad) { ad.classList.toggle('show', q > 0); renderPacks(p, q); }
+    });
+    var base = DATA.min > 0 ? 'מחיר ליחידה · אפשר לשלב טעמים · מינימום ' + DATA.min + ' סופגניות' : 'מחיר ליחידה · אפשר לשלב טעמים';
+    if ($('minHint')) $('minHint').textContent = day ? base : 'קודם בוחרים יום איסוף, ואז אפשר להוסיף';
+    if (clamped) $('err').textContent = 'חלק מהכמויות עודכנו לפי מה שנשאר ליום הזה';
+  }
+  function renderPacks(p, q, force) {
+    var packs = state.addons[p.id] || (state.addons[p.id] = []);
+    packs.length = Math.min(packs.length, q);
+    var box = $('packs-' + p.id);
+    if (!force && box.children.length === q) return;
+    var html = '';
+    for (var k = 0; k < q; k++) {
+      var chosen = Array.isArray(packs[k]), sel = chosen ? packs[k] : [];
+      var A = p.addon, noneBtn = '<button type="button" data-addon="' + p.id + '" data-pack="' + k + '" data-none="1" aria-pressed="' + (chosen && sel.length === 0) + '">' + esc(A.noneLabel || 'ללא זילוף') + '</button>';
+      var optBtns = A.options.map(function (x) {
+        return '<button type="button" data-addon="' + p.id + '" data-pack="' + k + '" data-opt="' + esc(x) + '" aria-pressed="' + (sel.indexOf(x) >= 0) + '">' + esc(x) + '</button>';
+      }).join('');
+      html += '<div style="margin:0 0 8px">' + '<p style="margin:0 0 4px">' + (q > 1 ? (A.pack || 'מארז') + ' ' + (k + 1) : (A.mine || 'הזילוף שלך')) + (chosen ? '' : ' <b style="color:var(--hot)">· חובה לבחור</b>') + '</p>' + '<div class="pick">' +
+        (A.single ? optBtns + noneBtn : noneBtn + optBtns) + '</div></div>';
+    }
+    box.innerHTML = html;
+  }
+  function soldOut(d) {
+    return DATA.products.length > 0 && DATA.products.every(function (p) { return d.left && d.left[p.id] === 0; });
+  }
+  function renderDays() {
+    if (!DATA.days.length) {
+      $('order').innerHTML = '<div class="closed"><p class="big">ההזמנות נסגרו</p><p>תודה לכל מי שהזמין! חג חנוכה שמח</p></div>';
+      $('bar').style.display = 'none';
+      return;
+    }
+    $('days').innerHTML = DATA.days.map(function (d) {
+      var out = soldOut(d);
+      var hrs = (d.slots[0].split('-')[0] + '–' + d.slots[d.slots.length - 1].split('-')[1]);
+      return '<button type="button" class="dayrow" data-date="' + d.date + '" aria-pressed="' + (state.date === d.date) + '"' + (out ? ' disabled' : '') + '>' +
+        '<span class="dot" aria-hidden="true"></span><span class="dn">' + esc(d.label) + (d.note ? ' <small>' + esc(d.note) + '</small>' : '') + '</span>' +
+        '<span class="hr"' + (out ? '' : ' dir="ltr"') + '>' + esc(out ? 'אזל' : hrs) + '</span></button>';
+    }).join('');
+    var day = DATA.days.filter(function (d) { return d.date === state.date; })[0];
+    var many = !!day && day.slots.length > 1;
+    $('slotsHint').style.display = many ? '' : 'none';
+    $('slots').innerHTML = many ? day.slots.map(function (s) {
+      return '<button type="button" class="dayrow" data-slot="' + esc(s) + '" aria-pressed="' + (state.slot === s) + '"><span class="dot" aria-hidden="true"></span><span class="dn"><bdi>' + esc(s.replace('-', '–')) + '</bdi></span></button>';
+    }).join('') : '';
+  }
+  $('days').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (state.date !== b.getAttribute('data-date')) state.slot = null;
+    state.date = b.getAttribute('data-date');
+    var day = DATA.days.filter(function (d) { return d.date === state.date; })[0];
+    if (day && day.slots.length === 1) state.slot = day.slots[0];
+    $('err').textContent = '';
+    renderDays(); applyStock(); refresh();
+  });
+  $('slots').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.slot = b.getAttribute('data-slot');
+    renderDays(); refresh();
+  });
+
+  function lineTotal(p, q) {
+    if (p.deal && p.deal.qty > 1) return Math.floor(q / p.deal.qty) * p.deal.price + (q % p.deal.qty) * p.price;
+    return q * p.price;
+  }
+  function totals() {
+    var t = 0, n = 0, s = 0;
+    DATA.products.forEach(function (p) { var q = state.items[p.id] || 0; t += lineTotal(p, q); if (p.addon) (state.addons[p.id] || []).slice(0, q).forEach(function (pk) { if (pk && pk.length) t += p.addon.price; }); n += q; if (p.sufg) s += q; });
+    return { total: t, count: n, sufg: s };
+  }
+  function problem() {
+    var t = totals();
+    if (!state.date) return 'בחרו יום איסוף';
+    if (!t.count) return 'בחרו מה להזמין';
+    if (t.sufg && t.sufg < DATA.min) return 'מינימום ' + DATA.min + ' סופגניות (נבחרו ' + t.sufg + ')';
+    
+    if (!state.slot) return 'בחרו שעת איסוף';
+    var miss = ''; missPid = '';
+    DATA.products.forEach(function (p) {
+      var q = state.items[p.id] || 0, packs = state.addons[p.id] || [];
+      for (var k = 0; k < q && !miss && p.addon; k++) if (!Array.isArray(packs[k])) { miss = p.addon.single ? p.addon.ask + (q > 1 ? ' ל' + p.addon.pack + ' ' + (k + 1) : '') : 'בחרו זילוף (או ללא זילוף) ל' + (q > 1 ? 'מארז ' + (k + 1) + ' של ' : '') + p.name; missPid = p.id; }
+    });
+    if (miss) return miss;
+    if (!$('fName').value.trim()) return 'נא למלא שם';
+    if (!/^05\d{8}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'נא למלא טלפון נייד תקין';
+    return '';
+  }
+  function refresh() {
+    var t = totals();
+    $('total').textContent = money(t.total);
+    $('count').textContent = t.count ? (problem() || 'הכל מוכן לשליחה') : 'עדיין לא נבחר כלום';
+    $('send').disabled = !t.count;
+  }
+  ['fName', 'fPhone'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+
+  $('send').addEventListener('click', function () {
+    var p = problem();
+    $('err').textContent = p;
+    if (p) {
+      var target = missPid ? $('addon-' + missPid) : /שעת איסוף/.test(p) ? $('slots') : /יום איסוף/.test(p) ? $('days') : $('err');
+      (target || $('err')).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    var order = { items: state.items, addons: state.addons, date: state.date, slot: state.slot, name: $('fName').value.trim(), phone: $('fPhone').value, notes: $('fNotes').value.trim() };
+    $('send').disabled = true; $('send').textContent = 'שולח…';
+    var fail = function (e) {
+      $('send').disabled = false; $('send').textContent = 'שליחת הזמנה';
+      $('err').textContent = String((e && e.message) || e || 'משהו השתבש, נסו שוב').replace(/^Error:\s*/, '');
+    };
+    if (API && !window.PREVIEW_SUBMIT) {
+      fetch(API, { method: 'POST', body: JSON.stringify(order) }).then(function (r) { return r.json(); })
+        .then(function (res) { if (res && res.ok) showDone(res.result); else fail((res && res.error) || 'משהו השתבש, נסו שוב'); })
+        .catch(function () { fail('לא הצלחנו לשלוח, בדקו חיבור לאינטרנט ונסו שוב'); });
+    } else if (window.PREVIEW_SUBMIT) {
+      window.PREVIEW_SUBMIT(order, showDone, fail);
+    } else {
+      fail('אין חיבור לשרת');
+    }
+  });
+
+  function showDone(r) {
+    $('order').style.display = 'none';
+    $('bar').style.display = 'none';
+    var h = '<p class="big">תודה ' + esc(r.name) + ', ההזמנה התקבלה!</p>' +
+      '<p>הזמנה מס׳ <b>' + r.id + '</b> · איסוף <b>' + esc(r.dayLabel) + '</b> בין <b dir="ltr">' + esc(r.slot) + '</b></p>' +
+      '<div class="card"><h3>מה הזמנת</h3><p style="margin:0">' + esc(r.summary) + '</p></div>' +
+      '<div class="card"><h3>לתשלום: ' + money(r.total) + '</h3>' +
+      '<p style="margin:0">בביט למספר:</p>' +
+      '<div class="pay"><span class="num">' + esc(r.bitPhone) + '</span><button class="ghost" id="copy" type="button">העתקת המספר</button></div>' +
+      '</div>' +
+      '<div class="card"><h3>איסוף</h3><p style="margin:0">' + esc(r.address) + '</p>' +
+      '<p class="hint" style="margin:6px 0 0">לשינויים בהזמנה: <span dir="ltr">' + esc(r.contactPhone) + '</span></p></div>';
+    $('done').innerHTML = h;
+    $('done').style.display = 'block';
+    window.scrollTo(0, 0);
+    var c = $('copy');
+    if (c) c.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(String(r.bitPhone).replace(/\D/g, '')).then(function () { c.textContent = 'הועתק ✓'; }, function () { c.textContent = r.bitPhone; });
+      } catch (e) { c.textContent = r.bitPhone; }
+    });
+  }
+
+  renderDays();
+  applyStock();
+  refresh();
+}
+(function load(tries) {
+  fetch(API + "?api=1").then(function (r) { return r.json(); }).then(function (d) { DATA = d; start(); })
+    .catch(function () {
+      if (tries > 0) return setTimeout(function () { load(tries - 1); }, 1500);
+      document.getElementById("loading").textContent = "לא הצלחנו לטעון את התפריט, נסו לרענן את הדף";
+    });
+})(2);
+</script>
+</body>
+</html>
