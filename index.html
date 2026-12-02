@@ -252,7 +252,7 @@ function start() {
       $('q-' + p.id).textContent = q;
       row.classList.toggle('on', q > 0);
       row.classList.toggle('out', !!day && l === 0);
-      $('left-' + p.id).textContent = !day ? '' : (l === 0 ? 'אזל ליום הזה' : (l !== null && l !== undefined && l <= 10 ? 'נשארו ' + l : ''));
+      $('left-' + p.id).textContent = !day ? '' : (l === 0 ? 'אזל ליום הזה' : (l !== null && l !== undefined && l <= 3 ? 'נשארו ' + l : ''));
       row.querySelector('[data-d="1"]').disabled = !day || q >= lim;
       row.querySelector('[data-d="-1"]').disabled = q === 0;
       var ad = $('addon-' + p.id);
