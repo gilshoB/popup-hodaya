@@ -376,12 +376,32 @@ function start() {
     }
   });
 
+  // שורה לכל פריט: מפרקים לפי " | " ו־", " שמחוץ לסוגריים
+  function summaryLines(s) {
+    var parts = [], cur = '', depth = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === '(') depth++;
+      if (c === ')') depth--;
+      if (!depth && (s.substr(i, 3) === ' | ' || s.substr(i, 2) === ', ')) { parts.push(cur); cur = ''; i += s.substr(i, 3) === ' | ' ? 2 : 1; continue; }
+      cur += c;
+    }
+    parts.push(cur);
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      var m = p.match(/^([^:(]+):\s*(.+)$/);
+      if (m) { out.push('<b>' + esc(m[1]) + ':</b>'); p = m[2]; }
+      out.push('• ' + esc(p));
+    });
+    return out.join('<br>');
+  }
   function showDone(r) {
     $('order').style.display = 'none';
     $('bar').style.display = 'none';
     var h = '<p class="big">תודה ' + esc(r.name) + ', ההזמנה התקבלה!</p>' +
       '<p>הזמנה מס׳ <b>' + r.id + '</b> · איסוף <b>' + esc(r.dayLabel) + '</b> בין <b dir="ltr">' + esc(r.slot) + '</b></p>' +
-      '<div class="card"><h3>מה הזמנת</h3><p style="margin:0">' + esc(r.summary) + '</p></div>' +
+      '<div class="card"><h3>מה הזמנת</h3><p style="margin:0;line-height:1.8">' + summaryLines(r.summary) + '</p></div>' +
       '<div class="card"><h3>לתשלום: ' + money(r.total) + '</h3>' +
       '<p style="margin:0">בביט למספר:</p>' +
       '<div class="pay"><span class="num">' + esc(r.bitPhone) + '</span><button class="ghost" id="copy" type="button">העתקת המספר</button></div>' +
