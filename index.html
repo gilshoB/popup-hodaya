@@ -385,20 +385,27 @@ function start() {
     }
     $('days').innerHTML = DATA.days.map(function (d) {
       var out = soldOut(d);
+      var places = d.places || {};
+      if (Object.keys(places).length) {
+        // יום עם מקום איסוף נוסף: שורה נפרדת לכל חלון, אחת מתחת לשנייה
+        return d.slots.map(function (s) {
+          var on = state.date === d.date && state.slot === s;
+          return '<button type="button" class="dayrow" data-date="' + d.date + '" data-slot="' + esc(s) + '" aria-pressed="' + on + '"' + (out ? ' disabled' : '') + '>' +
+            '<span class="dot" aria-hidden="true"></span><span class="dn">' + esc(d.label) + (d.note ? ' <small>' + esc(d.note) + '</small>' : '') +
+            (places[s] ? '<br><small>איסוף מ' + esc(places[s]) + '</small>' : '') + '</span>' +
+            (out ? '<span class="soldtag">אזל המלאי</span>' : '<span class="hr" dir="ltr">' + esc(s.replace('-', '–')) + '</span>') + '</button>';
+        }).join('');
+      }
       var hrs = (d.slots[0].split('-')[0] + '–' + d.slots[d.slots.length - 1].split('-')[1]);
       return '<button type="button" class="dayrow" data-date="' + d.date + '" aria-pressed="' + (state.date === d.date) + '"' + (out ? ' disabled' : '') + '>' +
         '<span class="dot" aria-hidden="true"></span><span class="dn">' + esc(d.label) + (d.note ? ' <small>' + esc(d.note) + '</small>' : '') + '</span>' +
         (out ? '<span class="soldtag">אזל המלאי</span>' : '<span class="hr" dir="ltr">' + esc(hrs) + '</span>') + '</button>';
     }).join('');
     var day = DATA.days.filter(function (d) { return d.date === state.date; })[0];
-    var many = !!day && day.slots.length > 1;
+    var many = !!day && day.slots.length > 1 && !Object.keys(day.places || {}).length;
     $('slotsHint').style.display = many ? '' : 'none';
-    $('slotsHint').textContent = day && day.places && Object.keys(day.places).length ? 'מתי ומאיפה לאסוף?' : 'באיזו שעה לאסוף?';
     $('slots').innerHTML = many ? day.slots.map(function (s) {
-      var places = day.places || {}, anyPlace = Object.keys(places).length > 0;
-      var where = places[s] ? 'איסוף מ' + places[s] : (anyPlace ? 'איסוף ממושב הודיה' : '');
-      return '<button type="button" class="dayrow" data-slot="' + esc(s) + '" aria-pressed="' + (state.slot === s) + '"><span class="dot" aria-hidden="true"></span><span class="dn"><bdi>' + esc(s.replace('-', '–')) + '</bdi>' +
-        (where ? '<br><small>' + esc(where) + '</small>' : '') + '</span></button>';
+      return '<button type="button" class="dayrow" data-slot="' + esc(s) + '" aria-pressed="' + (state.slot === s) + '"><span class="dot" aria-hidden="true"></span><span class="dn"><bdi>' + esc(s.replace('-', '–')) + '</bdi></span></button>';
     }).join('') : '';
   }
   $('days').addEventListener('click', function (e) {
@@ -407,6 +414,7 @@ function start() {
     state.date = b.getAttribute('data-date');
     var day = DATA.days.filter(function (d) { return d.date === state.date; })[0];
     if (day && day.slots.length === 1) state.slot = day.slots[0];
+    if (b.getAttribute('data-slot')) state.slot = b.getAttribute('data-slot');
     $('err').textContent = '';
     renderDays(); applyStock(); refresh();
   });
