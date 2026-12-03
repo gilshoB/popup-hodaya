@@ -179,7 +179,7 @@ function start() {
     var cd = String(DATA.contact).replace(/\D/g, '');
     $('contact').innerHTML = 'לשאלות ולפרטים: <a href="https://wa.me/972' + cd.slice(1) + '" target="_blank" rel="noopener" dir="ltr">' + esc(DATA.contact) + '</a>';
   }
-  $('chips').innerHTML = ['בהזמנה מראש בלבד', 'הזמנה עד ' + DATA.deadlineHour + ':00 בערב שלפני', 'מטבח כשר', 'איסוף ממושב הודיה', 'תשלום מראש בביט']
+  $('chips').innerHTML = ['בהזמנה מראש בלבד', 'הזמנה יום קודם', 'מטבח כשר', 'איסוף ממושב הודיה', 'תשלום מראש בביט']
     .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
 
   function rowHtml(p, single) {
