@@ -82,7 +82,9 @@ section .row:last-child{border-bottom:0}
 .dayrow[aria-pressed=true] .hr{color:#FFE58A;font-weight:600}
 .dayrow[aria-pressed=true] .dot{border-color:#fff;background:#fff}
 .dayrow[aria-pressed=true] .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--jam)}
-.dayrow:disabled{opacity:.5;cursor:default}
+.dayrow:disabled{cursor:default;background:#F4F4F8;border-color:#E2E3EE;color:#9A9DB5}
+.dayrow:disabled .dot{border-color:#D5D7E6}
+.soldtag{flex:none;background:var(--hot);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .pick button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap}
 .pick button[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:#fff}
 .pick button small{display:block;font-size:12px;opacity:.8}
@@ -364,8 +366,16 @@ function start() {
     }
     box.innerHTML = html;
   }
+  // יום מלא: אין יותר מה להזמין בו – כל המוצרים אזלו, ובסופגניות לא נשאר מספיק למארז שלם
   function soldOut(d) {
-    return DATA.products.length > 0 && DATA.products.every(function (p) { return d.left && d.left[p.id] === 0; });
+    if (!DATA.products.length || !d.left) return false;
+    var pk = DATA.sufgPack || 4, sf = DATA.products.filter(function (p) { return p.sufg; });
+    var others = DATA.products.every(function (p) { return p.sufg || d.left[p.id] === 0; });
+    if (!others || !sf.length) return others;
+    if (d.sufgLeft !== null && d.sufgLeft !== undefined) return d.sufgLeft < pk;
+    var sum = 0;
+    for (var i = 0; i < sf.length; i++) { var l = d.left[sf[i].id]; if (l === null || l === undefined) return false; sum += l; }
+    return sum < pk;
   }
   function renderDays() {
     if (!DATA.days.length) {
@@ -378,7 +388,7 @@ function start() {
       var hrs = (d.slots[0].split('-')[0] + '–' + d.slots[d.slots.length - 1].split('-')[1]);
       return '<button type="button" class="dayrow" data-date="' + d.date + '" aria-pressed="' + (state.date === d.date) + '"' + (out ? ' disabled' : '') + '>' +
         '<span class="dot" aria-hidden="true"></span><span class="dn">' + esc(d.label) + (d.note ? ' <small>' + esc(d.note) + '</small>' : '') + '</span>' +
-        '<span class="hr"' + (out ? '' : ' dir="ltr"') + '>' + esc(out ? 'אזל' : hrs) + '</span></button>';
+        (out ? '<span class="soldtag">אזל המלאי</span>' : '<span class="hr" dir="ltr">' + esc(hrs) + '</span>') + '</button>';
     }).join('');
     var day = DATA.days.filter(function (d) { return d.date === state.date; })[0];
     var many = !!day && day.slots.length > 1;
