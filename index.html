@@ -201,7 +201,7 @@ function start() {
   function sufgRowHtml(fl) {
     if (!fl.length) return '';
     var lo = Math.min.apply(null, fl.map(function (p) { return p.price; })) * PK, hi = Math.max.apply(null, fl.map(function (p) { return p.price; })) * PK;
-    return '<div class="row" id="row-sufgpack"><div class="nm"><b>מארז ' + PK + ' סופגניות</b>' +
+    return '<div class="row" id="row-sufgpack"><div class="nm"><b>מארז ' + PK + ' סופגניות<span class="left" id="left-sufgpack"></span></b>' +
       '<small>בוחרים טעמים לכל מארז, אפשר לשלב</small></div>' +
       '<span class="price">' + (lo === hi ? money(lo) : 'מ־' + money(lo)) + '</span>' +
       '<div class="step"><button type="button" data-spk="1" disabled aria-label="הוספת מארז סופגניות">+</button>' +
@@ -232,16 +232,22 @@ function start() {
     syncSufg();
     var n = state.spacks.length, free = Math.min(sufgTotalCap() - sufgTotalUsed(), SF.reduce(function (t, p) { return t + Math.max(0, limitFor(p.id) - sufgUsed(p.id)); }, 0));
     var allFull = state.spacks.every(function (pk) { return packSum(pk) === PK; });
+    // כמה מקום נשאר למארזים נוספים, אחרי שמשלימים את המארזים שכבר נפתחו
+    var need = state.spacks.reduce(function (t, pk) { return t + Math.max(0, PK - packSum(pk)); }, 0);
+    var avail = free - need, more = Math.max(0, Math.floor(avail / PK));
     $('q-sufgpack').textContent = n;
     $('row-sufgpack').classList.toggle('on', n > 0);
-    $('row-sufgpack').classList.toggle('out', !!day && !n && free < PK);
-    $('row-sufgpack').querySelector('[data-spk="1"]').disabled = !day || free < PK || !allFull;
+    $('row-sufgpack').classList.toggle('out', !!day && !n && avail < PK);
+    $('row-sufgpack').querySelector('[data-spk="1"]').disabled = !day || avail < PK || !allFull;
+    $('left-sufgpack').textContent = !day ? '' : (!n && avail < PK) ? 'אזל ליום הזה' : more > 3 ? '' :
+      more === 0 ? 'זה כל מה שנשאר ליום הזה' : (n ? 'נשארו עוד ' : 'נשארו ') + (more === 1 ? 'מארז אחד' : more + ' מארזים');
     $('row-sufgpack').querySelector('[data-spk="-1"]').disabled = n === 0;
     $('addon-sufgpack').classList.toggle('show', n > 0);
     $('spacks').innerHTML = state.spacks.map(function (pk, k) {
       var sum = packSum(pk);
       return '<div class="spack' + (sum === PK ? ' full' : '') + '" id="spack-' + k + '"><p>' + (n > 1 ? 'מארז ' + (k + 1) + ' · ' : '') +
-        (sum === PK ? '<b style="color:var(--jam)">המארז מלא ✓</b>' : '<b style="color:var(--hot)">נבחרו ' + sum + ' מתוך ' + PK + '</b>') + '</p>' +
+        (sum === PK ? '<b style="color:var(--jam)">המארז מלא ✓</b>' : '<b style="color:var(--hot)">נבחרו ' + sum + ' מתוך ' + PK + '</b>' +
+          (free < PK - sum ? '<br><span style="color:var(--hot)">נשארו רק ' + free + ' סופגניות ליום הזה, אי אפשר להשלים את המארז. אפשר להוריד אותו בכפתור −</span>' : '')) + '</p>' +
         SF.map(function (p) {
           var c = pk[p.id] || 0, left = Math.min(limitFor(p.id) - sufgUsed(p.id), sufgTotalCap() - sufgTotalUsed());
           return '<div class="srow"><span class="sn">' + esc(p.name) + (left <= 0 && !c ? '<small>אזל ליום הזה</small>' : '') + '</span><span class="price">' + money(p.price) + '</span>' +
@@ -330,7 +336,9 @@ function start() {
       $('q-' + p.id).textContent = q;
       row.classList.toggle('on', q > 0);
       row.classList.toggle('out', !!day && l === 0);
-      $('left-' + p.id).textContent = !day ? '' : (l === 0 ? 'אזל ליום הזה' : (l !== null && l !== undefined && l <= 3 ? 'נשארו ' + l : ''));
+      var rem = (l === null || l === undefined) ? null : l - q;
+      $('left-' + p.id).textContent = !day ? '' : l === 0 ? 'אזל ליום הזה' : rem === null || rem > 3 ? '' :
+        rem === 0 ? 'זה כל מה שנשאר ליום הזה' : (q ? 'נשארו עוד ' : 'נשארו ') + rem;
       row.querySelector('[data-d="1"]').disabled = !day || q >= lim;
       row.querySelector('[data-d="-1"]').disabled = q === 0;
       var ad = $('addon-' + p.id);
