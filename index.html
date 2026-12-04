@@ -195,7 +195,7 @@ function start() {
   function addonHead(p) {
     var A = p.addon;
     if (!A.single) return '<p><b>' + esc(A.label) + ' (+' + money(A.price) + ' למארז)</b> · לכל מארז בנפרד, אפשר לבחור כמה קרמים</p>';
-    if (A.required) return '<p><b>' + esc(A.options[0]) + ' · ' + money(p.price + A.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descYes) + '</p>';
+    if (A.required) return '<p>' + esc(A.descYes) + '</p>';
     return '<p><b>' + esc(A.head) + '</b> · ' + esc(A.hint) + '</p>' +
       '<p><b>' + esc(A.options[0]) + ' · ' + money(p.price + A.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descYes) + '</p>' +
       '<p><b>' + esc(A.noneLabel) + ' · ' + money(p.price) + ' ל' + esc(A.pack) + ':</b> ' + esc(A.descNone) + '</p>';
