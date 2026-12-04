@@ -187,10 +187,11 @@ function start() {
     var sub = (single ? '' : p.unit) + (p.deal ? ' · ' + (p.deal.qty === 2 ? 'זוג' : p.deal.qty) + ' ב־₪' + p.deal.price : '') + (p.note ? ' · ' + p.note : '');
     sub = sub.replace(/^ · /, '');
     return '<div class="row" id="row-' + p.id + '"><div class="nm"><b>' + esc(title) + '<span class="left" id="left-' + p.id + '"></span></b>' +
-      (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="price">' + (p.priceLabel ? esc(p.priceLabel) : money(p.price)) +
+      (sub ? '<small>' + esc(sub) + '</small>' : '') +
+      (p.addon && p.addon.required && p.addon.descYes ? '<small>' + esc(p.addon.descYes) + '</small>' : '') + '</div><span class="price">' + (p.priceLabel ? esc(p.priceLabel) : money(p.price)) +
       '</span><div class="step"><button type="button" data-id="' + p.id + '" data-d="1" disabled aria-label="הוספת ' + esc(p.name) + '">+</button>' +
       '<output id="q-' + p.id + '">0</output><button type="button" data-id="' + p.id + '" data-d="-1" aria-label="הורדת ' + esc(p.name) + '" disabled>−</button></div></div>' +
-      (p.addon ? '<div class="addon" id="addon-' + p.id + '">' + addonHead(p) + '<div id="packs-' + p.id + '"></div></div>' : '');
+      (p.addon ? '<div class="addon" id="addon-' + p.id + '"' + (p.addon.required ? ' style="display:none"' : '') + '>' + addonHead(p) + '<div id="packs-' + p.id + '"></div></div>' : '');
   }
   function addonHead(p) {
     var A = p.addon;
