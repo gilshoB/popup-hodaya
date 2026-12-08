@@ -112,6 +112,11 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 .closed{text-align:center;padding:40px 0}
 @media(min-width:560px){.top{padding-top:80px}.hk{gap:14px}.sticker{width:120px;height:120px;top:16px;left:max(14px,calc(50% - 330px));font-size:19px}.chips{margin-top:12px}.chip{font-size:15px}}
 @media (prefers-reduced-motion:no-preference){.cd svg{animation:fl 1.6s ease-in-out infinite;transform-origin:50% 100%}.cd:nth-child(2n) svg{animation-delay:-.5s}.cd:nth-child(3n) svg{animation-delay:-1s}@keyframes fl{50%{transform:scaleY(.9) rotate(2deg);opacity:.85}}}
+  .strip{overflow:hidden;margin:6px -16px 8px;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .strip .track{display:flex;gap:10px;width:max-content;animation:stripRun 60s linear infinite}
+  .strip img{height:150px;width:auto;border-radius:14px;display:block;object-fit:cover}
+  @keyframes stripRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.strip .track{animation:none}.strip{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -151,6 +156,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
     <p class="err" id="err" role="alert"></p>
   </section>
   <p class="contact" id="contact"></p>
+  <div class="strip" id="strip" aria-hidden="true" style="display:none"><div class="track" id="stripTrack"></div></div>
 </main>
 
 <main class="done" id="done" aria-live="polite"></main>
@@ -160,6 +166,7 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
   <button class="go" id="send" disabled>שליחת הזמנה</button>
 </div></div>
 
+<script>window.GALLERY = ["/img/g/01.jpg", "/img/g/02.jpg", "/img/g/03.jpg", "/img/g/04.jpg", "/img/g/05.jpg", "/img/g/06.jpg", "/img/g/07.jpg", "/img/g/08.jpg", "/img/g/09.jpg", "/img/g/10.jpg", "/img/g/11.jpg", "/img/g/12.jpg"];</script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycbxvhiBvSmB6Xq1BK8MhvC4F32qZVEKLqRDnokMX-j7ApNa5owI7GKOtqxn0ZrcZONOzgQ/exec";
 var DATA;
@@ -178,6 +185,13 @@ function start() {
   if (DATA.contact) {
     var cd = String(DATA.contact).replace(/\D/g, '');
     $('contact').innerHTML = 'לשאלות ולפרטים: <a href="https://wa.me/972' + cd.slice(1) + '" target="_blank" rel="noopener" dir="ltr">' + esc(DATA.contact) + '</a>';
+    // פס תמונות רץ (רק אם הוגדרו תמונות לגלריה)
+    var GAL = window.GALLERY || [];
+    if (GAL.length) {
+      var gi = GAL.map(function (s) { return '<img src="' + esc(s) + '" alt="" loading="lazy">'; }).join('');
+      $('stripTrack').innerHTML = gi + gi;
+      $('strip').style.display = '';
+    }
   }
   $('chips').innerHTML = ['בהזמנה מראש בלבד', 'הזמנה יום קודם', 'מטבח כשר', 'איסוף ממושב הודיה', 'תשלום מראש בביט']
     .map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
