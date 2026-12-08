@@ -113,10 +113,9 @@ a.go{display:inline-flex;align-items:center;text-decoration:none}
 @media(min-width:560px){.top{padding-top:80px}.hk{gap:14px}.sticker{width:120px;height:120px;top:16px;left:max(14px,calc(50% - 330px));font-size:19px}.chips{margin-top:12px}.chip{font-size:15px}}
 @media (prefers-reduced-motion:no-preference){.cd svg{animation:fl 1.6s ease-in-out infinite;transform-origin:50% 100%}.cd:nth-child(2n) svg{animation-delay:-.5s}.cd:nth-child(3n) svg{animation-delay:-1s}@keyframes fl{50%{transform:scaleY(.9) rotate(2deg);opacity:.85}}}
   .strip{overflow:hidden;margin:6px -16px 8px;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .strip .track{display:flex;gap:10px;width:max-content;animation:stripRun 60s linear infinite}
+  .strip .track{display:flex;gap:10px;width:max-content;animation:stripRun 45s linear infinite;will-change:transform}
   .strip img{height:150px;width:auto;border-radius:14px;display:block;object-fit:cover}
   @keyframes stripRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.strip .track{animation:none}.strip{overflow-x:auto}}
 </style>
 </head>
 <body>
